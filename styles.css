@@ -1,0 +1,549 @@
+:root {
+    /* Paleta Periodística / Académica Clásica */
+    --bg-paper: #f9f7f1; /* Tono papel antiguo/crema */
+    --text-ink: #1c1a17;  /* Negro tinta */
+    --text-muted: #524f4a;
+    --accent: #8b0000;    /* Rojo clásico editorial */
+    --green-real: #2e6032; /* Verde musgo clásico */
+    --ui-border: #d0c9b8;
+    --ink-border: #1c1a17;
+    
+    /* Fuentes */
+    --font-serif: 'Lora', Georgia, serif;
+    --font-display: 'Playfair Display', Times, serif;
+    --font-sans: 'Inter', Helvetica, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background-color: var(--bg-paper);
+    color: var(--text-ink);
+    font-family: var(--font-serif);
+    line-height: 1.7;
+    font-size: 19px;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Scroll Progress */
+.reading-progress {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: var(--accent);
+    z-index: 1000;
+    transition: width 0.1s ease;
+}
+
+/* Layout Principal Periódico */
+.newspaper-container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 40px 30px;
+    background: #fdfcf8;
+    box-shadow: 0 0 40px rgba(0,0,0,0.03);
+    min-height: 100vh;
+}
+
+/* Cabecera / Masthead */
+.masthead {
+    border-top: 4px solid var(--ink-border);
+    border-bottom: 2px solid var(--ink-border);
+    padding: 15px 0;
+    margin-bottom: 40px;
+    text-align: center;
+}
+
+.masthead-top, .masthead-bottom {
+    display: flex;
+    justify-content: space-between;
+    font-family: var(--font-sans);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-weight: 600;
+    color: var(--text-muted);
+}
+
+.masthead-bottom {
+    border-top: 1px solid var(--ui-border);
+    padding-top: 8px;
+    margin-top: 8px;
+}
+
+.site-title {
+    font-family: var(--font-display);
+    font-size: clamp(3rem, 6vw, 4.5rem);
+    font-weight: 900;
+    color: var(--text-ink);
+    text-transform: uppercase;
+    letter-spacing: -1px;
+    margin: 5px 0;
+    line-height: 1;
+}
+
+/* Titular Principal */
+.headline-section {
+    text-align: center;
+    margin-bottom: 50px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--ui-border);
+}
+
+.main-headline {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 700;
+    line-height: 1.15;
+    margin-bottom: 20px;
+    color: var(--text-ink);
+}
+
+.sub-headline {
+    font-family: var(--font-serif);
+    font-style: italic;
+    font-size: clamp(1.1rem, 2vw, 1.4rem);
+    color: var(--text-muted);
+    max-width: 800px;
+    margin: 0 auto 30px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+
+.author-block {
+    font-family: var(--font-sans);
+    font-size: 14px;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    border-top: 1px solid var(--ui-border);
+    padding-top: 15px;
+}
+
+.author-name {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 16px;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.author-role {
+    color: var(--text-muted);
+    margin-top: 3px;
+    font-style: italic;
+}
+
+/* Cuerpo del Documento */
+.main-image {
+    margin-bottom: 40px;
+}
+
+.main-image img {
+    width: 100%;
+    height: auto;
+    max-height: 500px;
+    object-fit: cover;
+    filter: sepia(0.2) contrast(1.1); /* Toque clásico fotográfico */
+    border: 1px solid var(--ui-border);
+}
+
+.main-image figcaption {
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--text-muted);
+    text-align: right;
+    margin-top: 8px;
+    font-style: italic;
+    border-bottom: 1px solid var(--ui-border);
+    padding-bottom: 10px;
+}
+
+.content-wrapper {
+    max-width: 760px;
+    margin: 0 auto;
+}
+
+.content-wrapper p {
+    margin-bottom: 25px;
+    text-align: justify; /* Justificado como un periódico */
+    hyphens: auto;
+}
+
+.drop-cap::first-letter {
+    font-family: var(--font-display);
+    font-size: 5rem;
+    float: left;
+    line-height: 0.7;
+    padding-right: 12px;
+    padding-top: 12px;
+    color: var(--text-ink);
+    font-weight: 900;
+}
+
+.pull-quote {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-style: italic;
+    font-weight: 600;
+    color: var(--text-ink);
+    margin: 50px 0;
+    padding: 30px;
+    border-top: 2px solid var(--ink-border);
+    border-bottom: 2px solid var(--ink-border);
+    text-align: center;
+    line-height: 1.4;
+    background: var(--bg-paper);
+}
+
+.section-title {
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: 22px;
+    text-transform: uppercase;
+    letter-spacing: 1.2px;
+    margin: 60px 0 25px;
+    color: var(--text-ink);
+    border-bottom: 1px solid var(--ink-border);
+    display: inline-block;
+    padding-bottom: 5px;
+}
+
+/* Listas */
+.investigation-list {
+    margin: 0 0 40px 20px;
+    padding-left: 20px;
+}
+
+.investigation-list li {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+.investigation-list strong {
+    font-family: var(--font-sans);
+    font-size: 16px;
+}
+
+.final-quote {
+    font-family: var(--font-display);
+    font-size: 1.4rem;
+    font-weight: 700;
+    text-align: center;
+    margin-top: 50px;
+    padding-top: 30px;
+    border-top: 1px dashed var(--ui-border);
+    color: var(--accent);
+}
+
+/* Secciones Interactivas */
+.interactive-section {
+    background: #fff;
+    border: 1px solid var(--ui-border);
+    padding: 40px;
+    margin: 50px 0;
+    box-shadow: 2px 2px 10px rgba(0,0,0,0.02);
+}
+
+.interactive-header h4 {
+    font-family: var(--font-sans);
+    font-size: 18px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    color: var(--accent);
+}
+
+.interactive-header p {
+    font-size: 15px;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+}
+
+/* Gráfico */
+.chart-tabs {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 30px;
+    border-bottom: 2px solid var(--ink-border);
+    padding-bottom: 10px;
+}
+
+.chart-tabs .tab {
+    padding: 6px 14px;
+    background: transparent;
+    border: 1px solid transparent;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    cursor: pointer;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: var(--text-muted);
+}
+
+.chart-tabs .tab.active {
+    color: var(--text-ink);
+    border-bottom: 3px solid var(--accent);
+}
+
+.bar-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+    font-family: var(--font-sans);
+    font-size: 14px;
+}
+
+.bar-label {
+    width: 60px;
+    font-weight: 600;
+}
+
+.bar {
+    height: 22px;
+    background: var(--text-ink);
+    width: 0;
+    transition: width 1s ease-out;
+}
+
+.bar-value {
+    margin-left: 10px;
+    font-weight: 700;
+    color: var(--text-ink);
+}
+
+.chart-caption {
+    margin-top: 25px;
+    font-family: var(--font-sans);
+    font-size: 13px;
+    color: var(--text-muted);
+    border-top: 1px solid var(--ui-border);
+    padding-top: 10px;
+    font-style: italic;
+}
+
+/* Casos de Estudio */
+.case-study-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 25px;
+    margin: 40px 0;
+}
+
+.case-card {
+    background: #fff;
+    padding: 25px;
+    border: 1px solid var(--ui-border);
+    font-family: var(--font-serif);
+}
+
+.case-card.bad { border-top: 4px solid var(--accent); }
+.case-card.good { border-top: 4px solid var(--green-real); }
+
+.case-tag {
+    font-family: var(--font-sans);
+    font-size: 11px;
+    text-transform: uppercase;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 15px;
+    color: #666;
+}
+
+.case-card h5 {
+    font-family: var(--font-display);
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.case-card p {
+    font-size: 15px;
+    line-height: 1.6;
+    margin-bottom: 0 !important;
+    text-align: left; /* No justificar las cajas para que no se vea forzado */
+}
+
+/* Video Section */
+.multimedia-section {
+    margin: 50px 0;
+    border: 1px solid var(--ui-border);
+    padding: 10px;
+    background: #fff;
+}
+
+.multimedia-section h4 {
+    font-family: var(--font-sans);
+    font-size: 15px;
+    font-weight: 700;
+    text-transform: uppercase;
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid var(--ui-border);
+    margin-bottom: 15px;
+}
+
+.video-container {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16/9;
+    background: #111;
+    cursor: pointer;
+}
+
+.video-overlay {
+    position: absolute;
+    top:0; left:0; width:100%; height:100%;
+    background-color: #222;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    z-index: 2;
+}
+
+.play-btn {
+    border: 2px solid white;
+    padding: 12px 25px;
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    margin-bottom: 15px;
+    transition: background 0.3s, color 0.3s;
+}
+
+.play-btn:hover {
+    background: white;
+    color: #111;
+}
+
+.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+/* Fact Checker Quiz */
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.quiz-btn {
+    background: #fff;
+    border: 1px solid var(--ink-border);
+    padding: 15px 20px;
+    font-family: var(--font-serif);
+    font-size: 16px;
+    color: var(--text-ink);
+    text-align: left;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.quiz-btn:hover {
+    background: #eee;
+}
+
+.quiz-btn.selected {
+    background: var(--text-ink);
+    color: #fff;
+}
+
+.quiz-result {
+    margin-top: 25px;
+    padding: 20px;
+    background: #fff;
+    border-left: 5px solid var(--text-ink);
+    display: none;
+    border-top: 1px solid var(--ui-border);
+    border-right: 1px solid var(--ui-border);
+    border-bottom: 1px solid var(--ui-border);
+}
+
+.quiz-result.show { display: block; }
+
+.result-tag {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    display: block;
+}
+
+.result-tag.greenwashing { color: var(--accent); }
+.result-tag.real { color: var(--green-real); }
+
+.quiz-result .result-text {
+    font-size: 15px;
+    color: #333;
+    line-height: 1.6;
+    margin-bottom: 0 !important;
+    text-align: left;
+}
+
+/* Animations */
+.reveal {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: all 0.8s ease-out;
+}
+
+.reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Footer Académico */
+.site-footer {
+    background: var(--text-ink);
+    color: #f4f1ea;
+    padding: 50px 20px;
+    text-align: center;
+    font-family: var(--font-sans);
+    margin-top: 60px;
+}
+
+.footer-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    margin-bottom: 15px;
+    color: #fff;
+}
+
+.site-footer p {
+    font-size: 14px;
+    margin-bottom: 5px;
+    color: #ccc;
+}
+
+/* Responsive */
+@media(max-width: 768px) {
+    .newspaper-container {
+        padding: 20px 15px;
+    }
+    .masthead-top, .masthead-bottom {
+        flex-direction: column;
+        gap: 5px;
+    }
+    .main-headline {
+        font-size: 2rem;
+    }
+    .case-study-grid {
+        grid-template-columns: 1fr;
+    }
+    .interactive-section {
+        padding: 25px;
+    }
+}
